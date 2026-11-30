@@ -1,0 +1,80 @@
+[
+  {
+    "name": "short line",
+    "hidden": false,
+    "stdin": "hello\n",
+    "stdout": "00000000  68 65 6c 6c 6f 0a                                 |hello.|\n00000006\n"
+  },
+  {
+    "name": "exactly sixteen bytes",
+    "hidden": false,
+    "stdin": "0123456789abcdef",
+    "stdout": "00000000  30 31 32 33 34 35 36 37  38 39 61 62 63 64 65 66  |0123456789abcdef|\n00000010\n"
+  },
+  {
+    "name": "two lines with tab",
+    "hidden": false,
+    "stdin": "The quick brown fox\tjumps over\n",
+    "stdout": "00000000  54 68 65 20 71 75 69 63  6b 20 62 72 6f 77 6e 20  |The quick brown |\n00000010  66 6f 78 09 6a 75 6d 70  73 20 6f 76 65 72 0a     |fox.jumps over.|\n0000001f\n"
+  },
+  {
+    "name": "empty input",
+    "hidden": false,
+    "stdin": "",
+    "stdout": ""
+  },
+  {
+    "name": "seventeen bytes",
+    "hidden": true,
+    "stdin": "ABCDEFGHIJKLMNOPQ",
+    "stdout": "00000000  41 42 43 44 45 46 47 48  49 4a 4b 4c 4d 4e 4f 50  |ABCDEFGHIJKLMNOP|\n00000010  51                                                |Q|\n00000011\n"
+  },
+  {
+    "name": "repeated lines squeeze to *",
+    "hidden": true,
+    "stdin": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtail\n",
+    "stdout": "00000000  41 41 41 41 41 41 41 41  41 41 41 41 41 41 41 41  |AAAAAAAAAAAAAAAA|\n*\n00000040  74 61 69 6c 0a                                    |tail.|\n00000045\n"
+  },
+  {
+    "name": "squeeze at end of input",
+    "hidden": true,
+    "stdin": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "stdout": "00000000  78 78 78 78 78 78 78 78  78 78 78 78 78 78 78 78  |xxxxxxxxxxxxxxxx|\n*\n00000030\n"
+  },
+  {
+    "name": "repeat then different then repeat",
+    "hidden": true,
+    "stdin": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyyyyyyyyyyyyyyyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "stdout": "00000000  7a 7a 7a 7a 7a 7a 7a 7a  7a 7a 7a 7a 7a 7a 7a 7a  |zzzzzzzzzzzzzzzz|\n*\n00000020  79 79 79 79 79 79 79 79  79 79 79 79 79 79 79 79  |yyyyyyyyyyyyyyyy|\n00000030  7a 7a 7a 7a 7a 7a 7a 7a  7a 7a 7a 7a 7a 7a 7a 7a  |zzzzzzzzzzzzzzzz|\n*\n00000050\n"
+  },
+  {
+    "name": "control bytes and NUL",
+    "hidden": true,
+    "stdin": "\u0000\u0001\u001f bell\u0007\r\n",
+    "stdout": "00000000  00 01 1f 7f 20 62 65 6c  6c 07 0d 0a              |.... bell...|\n0000000c\n"
+  },
+  {
+    "name": "high bytes (utf-8)",
+    "hidden": true,
+    "stdin": "naïve café – ✓\n",
+    "stdout": "00000000  6e 61 c3 af 76 65 20 63  61 66 c3 a9 20 e2 80 93  |na..ve caf.. ...|\n00000010  20 e2 9c 93 0a                                    | ....|\n00000015\n"
+  },
+  {
+    "name": "eight bytes exactly",
+    "hidden": true,
+    "stdin": "12345678",
+    "stdout": "00000000  31 32 33 34 35 36 37 38                           |12345678|\n00000008\n"
+  },
+  {
+    "name": "nine bytes",
+    "hidden": true,
+    "stdin": "123456789",
+    "stdout": "00000000  31 32 33 34 35 36 37 38  39                       |123456789|\n00000009\n"
+  },
+  {
+    "name": "two identical lines then a partial",
+    "hidden": true,
+    "stdin": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+    "stdout": "00000000  51 51 51 51 51 51 51 51  51 51 51 51 51 51 51 51  |QQQQQQQQQQQQQQQQ|\n*\n00000020  51 51 51 51 51                                    |QQQQQ|\n00000025\n"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "example puzzle",
+    "hidden": false,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n",
+    "stdout": "valid\n"
+  },
+  {
+    "name": "solved grid",
+    "hidden": false,
+    "stdin": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179\n",
+    "stdout": "valid\n"
+  },
+  {
+    "name": "repeat in row 9",
+    "hidden": false,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..77\n",
+    "stdout": "invalid row 9\n"
+  },
+  {
+    "name": "wrong line length",
+    "hidden": false,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3.\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "all empty is valid",
+    "hidden": true,
+    "stdin": ".........\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n",
+    "stdout": "valid\n"
+  },
+  {
+    "name": "no newline after the 9th line",
+    "hidden": true,
+    "stdin": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179",
+    "stdout": "valid\n"
+  },
+  {
+    "name": "column repeat",
+    "hidden": true,
+    "stdin": ".........\n.........\n......4..\n.........\n.........\n.........\n.........\n......4..\n.........\n",
+    "stdout": "invalid col 7\n"
+  },
+  {
+    "name": "box repeat only, top-middle box",
+    "hidden": true,
+    "stdin": "...1.....\n....1....\n.........\n.........\n.........\n.........\n.........\n.........\n.........\n",
+    "stdout": "invalid box 2\n"
+  },
+  {
+    "name": "box repeat only, middle-right box",
+    "hidden": true,
+    "stdin": ".........\n.........\n.........\n......9..\n.........\n........9\n.........\n.........\n.........\n",
+    "stdout": "invalid box 6\n"
+  },
+  {
+    "name": "box repeat only, bottom-left box",
+    "hidden": true,
+    "stdin": ".........\n.........\n.........\n.........\n.........\n.........\n2........\n.........\n..2......\n",
+    "stdout": "invalid box 7\n"
+  },
+  {
+    "name": "rows are checked before columns",
+    "hidden": true,
+    "stdin": "3........\n3........\n.........\n.........\n.........\n.........\n.........\n.........\n.7.....7.\n",
+    "stdout": "invalid row 9\n"
+  },
+  {
+    "name": "columns are checked before boxes",
+    "hidden": true,
+    "stdin": "5........\n.5.......\n.........\n.........\n.........\n.........\n.........\n........6\n........6\n",
+    "stdout": "invalid col 9\n"
+  },
+  {
+    "name": "swapped cells in a solved grid",
+    "hidden": true,
+    "stdin": "534678912\n672195348\n198342567\n859761423\n423856791\n713924856\n961537284\n287419635\n345286179\n",
+    "stdout": "invalid col 3\n"
+  },
+  {
+    "name": "only 8 lines",
+    "hidden": true,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "empty 10th line",
+    "hidden": true,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "zero is not a digit",
+    "hidden": true,
+    "stdin": "53..7....\n6..195...\n.98....6.\n8...6...3\n4..803..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "space instead of dot",
+    "hidden": true,
+    "stdin": "53..7....\n6..195...\n 98....6.\n8...6...3\n4..8.3..1\n7...2...6\n.6....28.\n...419..5\n....8..79\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "CRLF line endings",
+    "hidden": true,
+    "stdin": "53..7....\r\n6..195...\r\n.98....6.\r\n8...6...3\r\n4..8.3..1\r\n7...2...6\r\n.6....28.\r\n...419..5\r\n....8..79\r\n",
+    "stdout": "malformed\n"
+  },
+  {
+    "name": "empty input",
+    "hidden": true,
+    "stdin": "",
+    "stdout": "malformed\n"
+  }
+]

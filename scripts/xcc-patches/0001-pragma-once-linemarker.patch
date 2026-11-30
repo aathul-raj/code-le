@@ -1,0 +1,17 @@
+diff --git a/src/cpp/preprocessor.c b/src/cpp/preprocessor.c
+index bedf487..2511b35 100644
+--- a/src/cpp/preprocessor.c
++++ b/src/cpp/preprocessor.c
+@@ -356,8 +356,11 @@ static void handle_include(const char *p, Stream *stream, bool is_next) {
+     }
+   }
+ 
+-  if (registered_pragma_once(fn))
++  if (registered_pragma_once(fn)) {
++    // Still restore the line number, or every later diagnostic is off by one.
++    fprintf(pp_ofp, "# %d \"%s\" 2\n", stream->lineno + 1, stream->filename);
+     return;
++  }
+ 
+   FILE *fp = fopen(fn, "r");
+   if (fp == NULL) {
