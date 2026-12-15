@@ -2,8 +2,8 @@
 title: brainfuck
 summary: interpret brainfuck with a wrapping tape and checked brackets
 kind: prog
-topics: [simulation, state-machines, parsing]
-difficulty: 4
+reviews: [interpreters, stdin]
+rating: 2200
 minutes: 30
 refs: [stdio-binary, ascii]
 ---

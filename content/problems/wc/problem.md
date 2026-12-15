@@ -2,10 +2,14 @@
 title: wc
 summary: count lines, words and bytes on stdin, like wc with no options
 kind: prog
-topics: [io, strings, state-machines]
-difficulty: 1
+introduces: [stdin]
+reviews: [program, conditionals, loops]
+rating: 800
 minutes: 10
 refs: [ctype.h, stdio-binary, ascii]
+reading:
+  - { title: "Beej's Guide to C: file input/output (reading characters)", url: "https://beej.us/guide/bgc/html/split/file-inputoutput.html" }
+takeaway: "Read input with getchar into an int until it returns EOF, and carry whatever you need to remember from one byte to the next in a small state variable."
 ---
 
 ## SYNOPSIS

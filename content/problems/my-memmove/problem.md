@@ -2,10 +2,14 @@
 title: my_memmove
 summary: copy bytes between possibly overlapping regions, without a temporary buffer
 kind: fn
-topics: [memory, pointers]
-difficulty: 2
+introduces: [bytes]
+reviews: [pointer-arith, pointers]
+rating: 1300
 minutes: 15
 refs: [pointers, stdint.h]
+reading:
+  - { title: "cppreference: memmove", url: "https://en.cppreference.com/w/c/string/byte/memmove" }
+takeaway: "Any object is a sequence of bytes you can reach through an unsigned char *; when source and destination overlap, copy in the direction that reads each byte before overwriting it."
 ---
 
 ## SYNOPSIS

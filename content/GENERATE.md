@@ -1,69 +1,101 @@
-# Authoring code-le problems
+# Authoring the code-le curriculum
 
-This file is the spec for writing new problems, whether by hand or by asking
-Claude Code (a prompt is at the bottom). Read it fully before writing anything.
+This is the spec for writing or changing problems, by hand or with Claude Code
+(a prompt is at the bottom). Read all of it before you write anything.
 
-## What a good problem is
+## What code-le is
 
-code-le exists so developers keep their own C skills sharp. A good daily
-problem:
+A gated path that takes someone from their first C program to expert-level
+systems code by doing: 41 path problems in 8 stages, plus practice problems
+per stage. Every path problem **introduces** one or two concepts and
+**reviews** earlier ones. A path problem unlocks when the one before it is
+solved. A stage's practice problems unlock when every path problem of that
+stage is solved.
 
-- **takes a competent C programmer 10-30 minutes.** That's someone who knows
-  pointers and the standard library but hasn't seen this exact problem. If you
-  think it needs more than 30, cut scope.
-- **has one core idea** to work out (a bit trick, an invariant, a state
-  machine, an encoding rule) and **at least one sneaky edge case** the hidden
-  tests punish: the INT64_MIN, the empty input, the exact-fit buffer, the
-  overlapping memmove.
-- **is interesting.** Prefer things real systems do (encodings, allocators,
-  parsers, Unix tools, checksums, small interpreters) over textbook puzzles
-  and contest tricks. "Implement X that Y uses" beats "find the k-th Z".
-- **is self-contained offline.** The statement plus hints plus linked ref pages
-  must contain everything needed, including man-page details, the encoding
-  spec, and the math. Assume the solver has no internet.
-- **is not frustrating.** The spec is precise and unambiguous, and every rule
-  the hidden tests check is stated in the DESCRIPTION. Tests punish sloppy
-  thinking, not unstated requirements.
+The structure is `content/curriculum.json`:
 
-Difficulty labels (1-5) are relative to that 10-30 minute band:
+```json
+{
+  "stages": [
+    { "id": "pointers", "title": "pointers", "summary": "...",
+      "path": ["divmod", "trim", "next-token", "rational", "my-memmove"],
+      "practice": ["url-decode", "roman-numerals", "rotate-array", "bresenham"] }
+  ],
+  "concepts": [
+    { "id": "pointers", "name": "pointers", "mastery": "You can explain what p, *p and &x are ..." }
+  ]
+}
+```
 
-| d | feel | example |
-|---|------|---------|
-| 1 | warm-up, one idea, 10 min | count set bits, reverse a string in place |
-| 2 | one idea plus a real edge case | itoa_base (INT64_MIN) |
-| 3 | two interacting ideas or careful formatting | hexdump -C with squeezing |
-| 4 | a small design: invariants or a state machine | ring buffer with overwrite, INI parser |
-| 5 | the hardest thing that still fits in 30 min | tiny regex matcher, LRU cache |
+`mastery` is the statement shown on /progress once the concept is learned. Write
+it as something the learner can now do, in the second person.
 
-Aim for a spread of roughly d1: 10%, d2: 30%, d3: 35%, d4: 20%, d5: 5%.
+## The learning design (why the rules below exist)
+
+- **Mastery gating.** No problem asks for anything the path hasn't taught
+  yet. The validator enforces this: a path problem may only `reviews:`
+  concepts introduced at an earlier step, and practice may only use concepts
+  taught by the end of its stage.
+- **One new idea at a time.** Each path problem introduces one concept, two
+  at most, when they're inseparable (`int-types` and `conversions`). Working
+  memory is the bottleneck for a novice. Everything else in the problem
+  should already be familiar.
+- **Worked example, then transfer.** Each path problem has a lesson
+  (`lesson.md`) that teaches the new concept from scratch, including a worked
+  example of a **related but different** task. The problem then asks the
+  learner to transfer the idea. Never show the problem's own solution in the
+  lesson.
+- **Faded guidance.** Early lessons are thorough and early problems small.
+  Later lessons assume more, and later problems are bigger designs. Hints
+  shrink from tier to tier.
+- **Retrieval and spacing.** A concept counts as *mastered* only once the
+  learner has solved a later problem that reviews it. Make sure every concept
+  comes back at least once after its introduction (the validator warns when
+  one never does).
+- **Desirable difficulty.** Hidden tests check the edge cases the
+  DESCRIPTION states but doesn't spell out as examples. They punish sloppy
+  thinking, never unstated requirements.
+- **Elo.** Each problem has a `rating`. The learner's rating starts at 400 and
+  moves by K = 80 per first solve, scored 1.0 for a clean solve, minus up to
+  0.5 for hints (by deepest tier) and up to 0.2 for extra submits, capped at
+  0.1 if they revealed the solution first. A clean run of the path ends near
+  2400. Ratings should rise with the path, never dropping more than 150 from
+  one step to the next.
 
 ## Layout
 
 ```
-content/problems/<slug>/          slug = kebab-case, e.g. utf8-decode
+content/problems/<slug>/          slug = kebab-case
   problem.md     frontmatter + man-page body
-  starter.c      what the editor opens with. Must compile; must NOT pass.
-  solution.c     reference solution, idiomatic and commented where clever
-  wrong.c        a *plausible* buggy solution. Must compile; must FAIL >= 1 test.
-  harness.c      (kind: fn)   tests calling the user's function
+  lesson.md      (path problems) the lesson, shown first on the page
+  starter.c      what the editor opens with. Must compile. Must NOT pass.
+  solution.c     reference solution: idiomatic, commented where clever
+  wrong.c        a *plausible* buggy solution. Must compile. Must FAIL >= 1 test.
+  harness.c      (kind: fn)   tests calling the learner's functions
   problem.h      (optional)   shared types/prototypes, #included by both sides
   tests.json     (kind: prog) [{name, stdin, stdout, hidden, args?}]
   hints/1.md     "# nudge": the smallest push in the right direction
-  hints/2.md     "# concepts": the background knowledge, explained fully
-  hints/3.md     "# approach": pseudocode or a plan, short of a full solution
+  hints/2.md     "# approach": a plan in pseudocode
 ```
+
+Practice problems may have a third tier (`nudge`, `concepts`, `approach`),
+since they have no lesson.
 
 ### problem.md
 
 ```markdown
 ---
 title: itoa_base             # the function or program name
-summary: format a 64-bit integer in any base from 2 to 36   # lowercase, no period
+summary: format a 64-bit integer in any base from 2 to 36   # lowercase, no period; quote it if it has ": "
 kind: fn                     # fn | prog
-topics: [integers, strings]  # from TOPICS in scripts/lib/content.ts
-difficulty: 2                # 1-5
-minutes: 15                  # honest estimate, 5-30
-refs: [twos-complement, ascii]   # content/ref/<slug>.md pages
+introduces: [twos-complement]          # path only: 1-2 concept ids, new here
+reviews: [loops, int-division, chars]  # concepts used again (all taught earlier)
+rating: 1400                 # Elo, 300-3000, rising along the path
+minutes: 20                  # honest estimate for someone who just read the lesson, 5-60
+refs: [twos-complement, ascii]          # content/ref/<slug>.md pages
+reading:                     # optional external reading, https only
+  - { title: "Wikipedia: two's complement", url: "https://en.wikipedia.org/wiki/Two%27s_complement" }
+takeaway: "One sentence the learner should remember."   # path only
 ---
 
 ## SYNOPSIS          (required) the exact prototype(s) in a ```c block
@@ -71,14 +103,36 @@ refs: [twos-complement, ascii]   # content/ref/<slug>.md pages
 ## RETURN VALUE      (fn, if it returns something)
 ## EXAMPLES          concrete input -> output pairs
 ## CONSTRAINTS       limits, banned functions, complexity expectations
-## NOTES             optional nudge-free remarks
+## NOTES             optional remarks that don't give the method away
 ```
 
 Write it like a man page: terse, exact, second person, no fluff, no emoji.
+Every rule a hidden test checks is stated here.
 
-### Function problems (kind: fn), about 80% of the set
+### lesson.md (path problems)
 
-- The user writes `solution.c` defining the function(s) in SYNOPSIS.
+The page shows the lesson first, collapsed once the problem is solved, and
+later problems link back to it (`/p/<slug>#lesson`) for the concepts they
+review. A lesson:
+
+- **assumes the learner has never met the concept.** Start from what they
+  know from earlier steps and build the mental model: memory diagrams for
+  anything about memory, tables for encodings, and the precise C rules
+  (UB, promotions, aliasing) that matter.
+- **has a worked example of a related task** in real, compilable C, then
+  says what carries over. The problem must still require thought.
+- **calls out the traps** the hidden tests will check, as general rules
+  rather than as hints about this problem.
+- uses `###` headings, short paragraphs and code blocks, and runs 80-200
+  lines of markdown. Same voice as the man pages: plain, exact, and no
+  marketing.
+
+`reading:` links are optional extras for going deeper. The lesson alone must
+be enough, because the site works offline.
+
+### Function problems (kind: fn)
+
+- The learner writes `solution.c` defining the function(s) in SYNOPSIS.
 - `harness.c` must `#include "test.h"`, declare the prototypes (or include
   `problem.h`), define `static void` test functions, and end with:
 
@@ -89,114 +143,104 @@ TESTS {
 } END_TESTS
 ```
 
-- Assertion macros (see `content/harness/test.h`): `CHECK(cond)`,
+- Assertion macros (`content/harness/test.h`): `CHECK(cond)`,
   `CHECK_MSG(cond, fmt, ...)`, `CHECK_INT`, `CHECK_UINT`, `CHECK_DBL(g, w, eps)`,
   `CHECK_STR` (NULL-safe, escapes output), `CHECK_MEM(got, want, n)`. Each one
-  returns from the test on its first failure.
-- Use canary bytes or guard regions to catch writes out of bounds (see
-  itoa-base). The wasm target has no ASan, so the harness is your sanitizer.
+  **`return`s** from the test on its first failure, so it can't be used in a helper
+  that returns a value. There, call `codele_fail(__LINE__, fmt, ...)` and
+  `return 0`.
+- Use canary bytes or guard regions to catch out-of-bounds writes (see strlcpy).
+  The wasm target has no ASan, so the harness is your sanitizer.
+- To test allocation failure, declare `mem_alloc`/`mem_free` in `problem.h`
+  and implement them in the harness with failure injection, live-block
+  tracking and poisoning (see join-strings, split-alloc, expr-tree). Don't rely
+  on `malloc` returning NULL: on wasm it practically never does.
 - Each test runs in its own process, so crashes are isolated, and so is
   static state.
 
-### Program problems (kind: prog), about 20%
+### Program problems (kind: prog)
 
-- The user writes a complete program with `main`. Tests feed `stdin` and
+- The learner writes a complete program with `main`. Tests feed `stdin` and
   compare `stdout` after normalisation (trailing whitespace on each line and
   trailing newlines are ignored). An exit status other than 0 is a crash.
 - **Expected outputs must come from a trusted source**, not from your own
-  solution.c. Use a real Unix tool where one exists (see hexdump: outputs from
-  `hexdump -C`), or derive them by hand and reason through each one. Don't
-  "bless" whatever your solution prints.
+  solution.c: a real Unix tool where one exists, or worked out by hand.
 - stdin is UTF-8 text in JSON. `\u0000`-style escapes work for control bytes.
 
 ### Tests
 
-- **8-20 tests, 2-5 visible.** Visible tests show the full failure message and
-  the user's printed output. Hidden tests show only the name and verdict, so
-  **give hidden tests descriptive names** ("cap too small", "overlapping
-  regions"). The name is the only clue the user gets.
-- Cover: the examples from the statement (visible), the boundaries (empty,
-  zero, one, max, exact fit), the sneaky case(s), and a larger randomized or
-  stress case for correctness, not speed. Every test must finish in well
-  under 2 seconds on wasm.
-- `wrong.c` should encode the *most likely* real mistake. The validator
-  requires it to fail.
+- **8-20 tests, 1-5 visible** (a problem rated 500 or below may have fewer
+  tests). Visible tests show the full failure message and output. Hidden
+  tests show only their name and verdict, so **give them descriptive names**:
+  the name is the learner's only clue.
+- Cover the examples from the statement (visible), the boundaries (empty, zero,
+  one, max, exact fit), the sneaky cases, and a larger randomized or stress
+  case. Every test must finish well under 2 seconds on wasm.
+- `wrong.c` encodes the *most likely* real mistake, preferably the one the
+  lesson warns about.
 
 ### Hints
 
-Three tiers, each **self-contained offline**:
+Hints are hidden until asked for, open in order, and cost rating, so they're
+for when the learner is stuck, not for teaching (the lesson does that):
 
-1. **nudge**: two or three sentences. Point at the core idea or the trap
-   without giving the method away.
-2. **concepts**: teach the background properly. Explain the encoding, include
-   the man page's important bits, and cover the C semantics (UB, promotions,
-   aliasing) the problem relies on. Include small code idioms. This is where
-   someone who has never met the concept learns it.
-3. **approach**: a plan in pseudocode. It should leave the solver typing for
-   10 minutes, not copy-pasting.
+1. **nudge**: two to four sentences pointing at the core idea or the trap,
+   without the method.
+2. **approach**: a plan in pseudocode that leaves the learner typing for 10
+   minutes, not copy-pasting.
 
 ### Ref pages (`content/ref/<slug>.md`)
 
-Shared reference pages linked from `refs:`, styled like man pages. Title them
-with a man section, e.g. `utf-8(7)`, `strtol(3)`, `stdint.h(0p)`. **Before
-creating one, check whether it already exists.** If it does, reuse it, and
-extend it only if something is missing. Frontmatter is `title` and `summary`.
-Ref pages are reference material, not hints, so they must not hint at any
-specific problem.
+Shared man-style reference pages linked from `refs:`, titled with a man
+section, e.g. `utf-8(7)`, `strtol(3)`, `stdint.h(0p)`. **Check whether one
+exists before creating it.** Ref pages are reference material, so they must
+not hint at any specific problem.
 
 ## Portability rules (important)
 
 Code runs on **xcc compiling to 32-bit WebAssembly**: `int`, `long` and
-pointers are 32 bits, `long long` is 64. The validator also runs your solution
+pointers are 32 bits, and `long long` is 64. The validator also runs the solution
 under the host compiler (64-bit, ASan+UBSan). So:
 
-- Use `<stdint.h>` types whenever width matters. Never rely on
-  `sizeof(long)`.
+- Use `<stdint.h>` types whenever width matters. Never rely on `sizeof(long)`.
+- `char` is signed. Shift counts are reduced mod the width (`x << 32` on a
+  32-bit value gives `x`), so an int-promoted byte shifted by 56 is silently
+  wrong rather than trapping.
 - Stick to C11, `<stdio.h> <stdlib.h> <string.h> <stdint.h> <stddef.h>
   <ctype.h> <limits.h> <stdbool.h> <math.h> <assert.h> <stdarg.h>`.
   No POSIX-only headers, threads, signals, or files other than stdin/stdout.
 - No VLAs in harness code. Avoid exotic features (`_Generic`, complex numbers,
-  bitfields with weird widths). If xcc rejects something, the validator will
-  tell you.
-- Floating-point: compare with `CHECK_DBL` and a sane epsilon. Don't depend on
-  printf `%g` rounding behaviour between libcs.
+  odd bitfields). If xcc rejects something, the validator will tell you.
+- Floating-point: compare with `CHECK_DBL` and a sane epsilon.
 - solution.c must compile with zero warnings under both compilers.
-- The wasm stack is 1 MiB (set in lib/runner/core.ts). Deep recursion on big inputs
-  still overflows it, which is useful when a test should punish recursion.
+- The wasm stack is 1 MiB (set in lib/runner/core.ts).
 - **Keep big buffers off the static data segment.** A multi-MB `static` array in a
   harness makes xcc take tens of seconds to compile. `malloc` them on first use.
 - xcc's constant folder evaluates comparisons of two 64-bit *constant expressions*
   wrongly, e.g. `(INT64_MIN) < 0` folds to 0. Comparisons involving variables are
-  fine. Don't write tests or solutions that depend on folding such expressions.
+  fine.
 - The sysroot headers are patched by scripts/pack-sysroot.mjs: correct
-  `INT*_MIN`/`*LONG_MIN` spellings, plus the `INT64_C`/`UINT64_C` macro family.
+  `INT*_MIN`/`*LONG_MIN` spellings, plus the `INT64_C`/`UINT64_C` family.
 
 ## Validate
 
 ```
-npm run validate -- <slug> [<slug> ...]
+npm run validate -- --meta            # frontmatter and curriculum only (fast)
+npm run validate -- <slug> [<slug>]   # compile and test these problems
+npm run validate                      # everything (about 15 s per problem)
 ```
 
-This must print `ok` for every problem you touch. Then run `npm run schedule`
-(add `-- --dry` to preview it), which appends new problems to
-`content/schedule.json` following the rules below.
+The curriculum check fails if a listed slug is missing or duplicated, a
+concept is never introduced or introduced twice, a review comes before the
+concept's introduction, a path problem lacks `lesson.md`, `introduces` or
+`takeaway`, or a practice problem introduces anything. It warns about
+concepts that are never reviewed again, rating drops over 150 along the path,
+and problems that aren't in the curriculum.
 
-## Scheduling
+## Prompt for extending the curriculum with Claude Code
 
-`content/schedule.json` is `{ "epoch": "YYYY-MM-DD", "order": [slugs...] }`.
-Day N (0-based, counting local calendar days since epoch) is `order[N]`.
-**Only ever append to `order`.** Reordering or removing released entries
-changes past days for every user. When ordering new problems:
-
-- don't repeat the same primary topic within 3 days
-- follow a weekday curve: Mon/Tue easier (d1-2), Wed/Thu medium (d3),
-  Fri/Sat hardest (d4-5), Sun anything. The site shows a banner when fewer
-  than 14 unreleased problems remain.
-
-## Prompt for generating more with Claude Code
-
-> Read content/GENERATE.md and the two exemplars (content/problems/itoa-base,
-> content/problems/hexdump). Then list existing slugs so you don't duplicate
-> topics. Write N new code-le problems covering <areas>, following every rule
-> in GENERATE.md. Run `npm run validate -- <slugs>` until all pass, then
-> run `npm run schedule` to append them to content/schedule.json.
+> Read content/GENERATE.md, content/curriculum.json, and two exemplars
+> (content/problems/next-token and content/problems/split-alloc). Write N new
+> <path|practice> problems for stage <id> covering <concepts>, following
+> every rule in GENERATE.md, and add them to curriculum.json. Run
+> `npm run validate -- <slugs>` until all pass, then `npm run validate -- --meta`.

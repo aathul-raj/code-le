@@ -2,10 +2,14 @@
 title: strtoi64
 summary: parse a 64-bit integer the way strtol does, endptr and all
 kind: fn
-topics: [parsing, integers]
-difficulty: 3
+introduces: [robust-parsing]
+reviews: [undefined-behavior, twos-complement, ptr-to-ptr, chars]
+rating: 2000
 minutes: 25
 refs: [strtol, twos-complement, stdint.h, ascii]
+reading:
+  - { title: "man 3 strtol", url: "https://man7.org/linux/man-pages/man3/strtol.3.html" }
+takeaway: "A robust parser defines exactly what it accepts, reports where it stopped, tells 'no input' apart from a legitimate zero, and detects overflow before doing the arithmetic that would overflow."
 ---
 
 ## SYNOPSIS

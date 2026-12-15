@@ -1,0 +1,14 @@
+[
+  {
+    "name": "prints both lines",
+    "hidden": false,
+    "stdin": "",
+    "stdout": "hello, world\n6 * 7 = 42\n"
+  },
+  {
+    "name": "ignores its input",
+    "hidden": true,
+    "stdin": "some input the program should not care about\n",
+    "stdout": "hello, world\n6 * 7 = 42\n"
+  }
+]

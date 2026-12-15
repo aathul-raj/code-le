@@ -2,8 +2,8 @@
 title: crc32_update
 summary: table-driven CRC-32 as used by zlib, gzip, PNG and Ethernet
 kind: fn
-topics: [bits, bytes, encoding]
-difficulty: 3
+reviews: [bitwise, bytes]
+rating: 1550
 minutes: 25
 refs: [bitwise-ops, stdint.h]
 ---

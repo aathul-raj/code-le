@@ -2,8 +2,8 @@
 title: q16_mul
 summary: multiply and divide Q16.16 fixed-point numbers with rounding and saturation
 kind: fn
-topics: [math, integers]
-difficulty: 3
+reviews: [undefined-behavior, twos-complement]
+rating: 1700
 minutes: 20
 refs: [twos-complement, stdint.h]
 ---

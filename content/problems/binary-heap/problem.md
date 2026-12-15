@@ -2,8 +2,8 @@
 title: binary heap
 summary: an array-backed min-priority queue with linear-time heapify
 kind: fn
-topics: [data-structures, algorithms]
-difficulty: 3
+reviews: [invariants, structs]
+rating: 1750
 minutes: 20
 refs: []
 ---

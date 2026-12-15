@@ -2,10 +2,14 @@
 title: csv_split
 summary: split one RFC 4180 CSV record into fields, in place
 kind: fn
-topics: [parsing, state-machines, strings]
-difficulty: 4
+introduces: [state-machines]
+reviews: [strings, pointer-arith, bounded-buffers]
+rating: 2000
 minutes: 25
 refs: [ascii, string.h]
+reading:
+  - { title: "RFC 4180: Common Format and MIME Type for CSV Files", url: "https://www.rfc-editor.org/rfc/rfc4180" }
+takeaway: "When the meaning of a character depends on what came before, name the states explicitly and write the transitions out; in-place transforms that only shrink can use a write pointer that trails the read pointer."
 ---
 
 ## SYNOPSIS

@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { marked } from 'marked';
-import { ROOT, loadProblem, loadRefs, loadSchedule, problemSlugs, testHeader, type LoadedProblem } from './lib/content';
-import type { Catalog, ProblemContent, RefContent } from '../lib/content-types';
+import { ROOT, loadCurriculum, loadProblem, loadRefs, testHeader } from './lib/content';
+import type { Catalog, ConceptEntry, ProblemContent, ProblemEntry, RefContent } from '../lib/content-types';
 
 const GEN = join(ROOT, 'generated');
 const PUB = join(ROOT, 'public');
@@ -15,7 +15,7 @@ const OUT = join(PUB, 'content');
 const ICONS = [
   'play', 'check', 'close', 'clock', 'lightbulb', 'flag', 'copy', 'download', 'upload',
   'fire', 'chart', 'calendar', 'book-open', 'terminal', 'settings-cog', 'warning-diamond',
-  'undo', 'eye', 'zap', 'arrow-left', 'arrow-right', 'trophy', 'bug', 'reload',
+  'undo', 'eye', 'zap', 'arrow-left', 'arrow-right', 'trophy', 'bug', 'reload', 'lock', 'external-link',
 ];
 
 function write(path: string, data: string) {
@@ -37,40 +37,48 @@ function linkRefs(html: string): string {
 }
 const md = (s: string) => linkRefs(marked.parse(s, { async: false, gfm: true }) as string);
 
-const schedule = loadSchedule();
-const slugs = problemSlugs();
-const scheduled = schedule.order.filter((s) => slugs.includes(s));
-const unscheduled = slugs.filter((s) => !schedule.order.includes(s));
+const curriculum = loadCurriculum();
 
 const catalog: Catalog = {
-  epoch: schedule.epoch,
+  stages: curriculum.stages,
   problems: [],
-  unscheduled: [],
+  concepts: [],
   refs: refs.map((r) => ({ slug: r.slug, title: r.title, summary: r.summary })),
   version: '',
 };
 
-const built: string[] = [];
-for (const slug of [...scheduled, ...unscheduled]) {
-  let p: LoadedProblem;
-  try {
-    p = loadProblem(slug);
-  } catch (e) {
-    // A scheduled problem must load; a work-in-progress directory just gets skipped.
-    if (schedule.order.includes(slug)) throw e;
-    console.warn(`skipping unscheduled ${slug}: ${(e as Error).message}`);
-    continue;
-  }
-  built.push(slug);
-  const content: ProblemContent = {
+// Path problems first, in path order, then practice problems stage by stage. Anything in
+// content/problems that the curriculum doesn't mention is not built at all.
+const placed: { slug: string; stage: number; step: number | null }[] = [];
+let step = 0;
+curriculum.stages.forEach((st, i) => st.path.forEach((slug) => placed.push({ slug, stage: i, step: ++step })));
+curriculum.stages.forEach((st, i) => st.practice.forEach((slug) => placed.push({ slug, stage: i, step: null })));
+
+const concepts = new Map<string, ConceptEntry>(
+  curriculum.concepts.map((c) => [c.id, { ...c, introducedBy: '', reviewedBy: [] }]),
+);
+
+for (const { slug, stage, step } of placed) {
+  const p = loadProblem(slug);
+  const entry: ProblemEntry = {
     slug,
     title: p.meta.title,
     summary: p.meta.summary,
     kind: p.meta.kind,
-    topics: p.meta.topics,
-    difficulty: p.meta.difficulty,
+    rating: p.meta.rating,
     minutes: p.meta.minutes,
+    stage,
+    step,
+    introduces: p.meta.introduces ?? [],
+    reviews: p.meta.reviews ?? [],
+    hintCount: p.hints.length,
+  };
+  const content: ProblemContent = {
+    ...entry,
     html: md(p.markdown),
+    lessonHtml: p.lesson ? md(p.lesson) : undefined,
+    takeaway: p.meta.takeaway,
+    reading: p.meta.reading ?? [],
     starter: p.starter,
     harness: p.harness,
     header: p.header,
@@ -83,18 +91,18 @@ for (const slug of [...scheduled, ...unscheduled]) {
   };
   write(join(OUT, 'p', `${slug}.json`), JSON.stringify(content));
   write(join(OUT, 'solution', `${slug}.c`), p.solution);
-  const entry = {
-    slug,
-    title: content.title,
-    summary: content.summary,
-    kind: content.kind,
-    topics: content.topics,
-    difficulty: content.difficulty,
-    minutes: content.minutes,
-  };
-  if (schedule.order.includes(slug)) catalog.problems.push(entry);
-  else catalog.unscheduled.push(entry);
+  catalog.problems.push(entry);
+  for (const id of entry.introduces) {
+    const c = concepts.get(id);
+    if (c) c.introducedBy = slug;
+  }
+  for (const id of entry.reviews) concepts.get(id)?.reviewedBy.push(slug);
 }
+const stepOf = (slug: string) => catalog.problems.find((p) => p.slug === slug)?.step ?? Infinity;
+catalog.concepts = [...concepts.values()]
+  .filter((c) => c.introducedBy)
+  .sort((a, b) => stepOf(a.introducedBy) - stepOf(b.introducedBy));
+const built = catalog.problems.map((p) => p.slug);
 
 for (const r of refs) {
   const content: RefContent = { slug: r.slug, title: r.title, summary: r.summary, html: md(r.markdown) };
@@ -123,8 +131,7 @@ function walk(dir: string): string[] {
 const assets = [...walk(OUT), ...walk(join(PUB, 'xcc'))].map((p) => '/' + relative(PUB, p).split('\\').join('/'));
 const routes = [
   '/',
-  '/backlog',
-  '/stats',
+  '/progress',
   '/ref',
   '/about',
   ...built.map((s) => `/p/${s}`),
@@ -137,6 +144,7 @@ write(join(GEN, 'catalog.json'), JSON.stringify(catalog, null, 2));
 write(join(PUB, 'sw-manifest.json'), JSON.stringify({ version: catalog.version, routes, assets }));
 
 if (!existsSync(join(PUB, 'xcc', 'cc.wasm'))) console.warn('warning: public/xcc/cc.wasm missing; run npm run vendor:xcc');
+const pathCount = catalog.problems.filter((p) => p.step !== null).length;
 console.log(
-  `content: ${catalog.problems.length} scheduled, ${catalog.unscheduled.length} unscheduled, ${refs.length} refs, version ${catalog.version}`,
+  `content: ${pathCount} path + ${catalog.problems.length - pathCount} practice problems, ${catalog.concepts.length} concepts, ${refs.length} refs, version ${catalog.version}`,
 );

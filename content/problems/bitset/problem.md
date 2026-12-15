@@ -2,10 +2,14 @@
 title: bitset
 summary: a fixed-size bit set over 64-bit words with count and find-next
 kind: fn
-topics: [bits, data-structures, memory]
-difficulty: 2
+introduces: [bitwise]
+reviews: [structs, int-types, int-division]
+rating: 1500
 minutes: 20
 refs: [bitwise-ops, stdint.h]
+reading:
+  - { title: "Sean Eron Anderson: Bit Twiddling Hacks", url: "https://graphics.stanford.edu/~seander/bithacks.html" }
+takeaway: "Bit i of a word array lives in word i / 64 at position i % 64; build masks from a constant that already has the word's type, and never shift by the full width."
 ---
 
 ## SYNOPSIS

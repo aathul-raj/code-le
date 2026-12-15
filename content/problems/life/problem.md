@@ -2,10 +2,14 @@
 title: life
 summary: run Conway's Game of Life on a wrapping grid
 kind: prog
-topics: [simulation, data-structures]
-difficulty: 3
+introduces: [2d-arrays]
+reviews: [arrays, int-division, stdin, loops]
+rating: 1050
 minutes: 20
 refs: [stdio-binary]
+reading:
+  - { title: "Wikipedia: Conway's Game of Life", url: "https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" }
+takeaway: "A grid is rows laid end to end in one block of memory; when every cell's next state depends on its neighbours' current state, compute into a second grid and swap."
 ---
 
 ## SYNOPSIS
@@ -65,5 +69,5 @@ stdin:              stdout:
 
 ## CONSTRAINTS
 
-- The target's call stack is only 8 KiB. Keep the boards static or on the
-  heap.
+- Two 100x100 boards fit comfortably on the 1 MiB stack, but making big
+  arrays `static` is a good habit: stacks are small on many machines.

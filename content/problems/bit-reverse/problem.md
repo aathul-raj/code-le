@@ -2,8 +2,8 @@
 title: reverse_bits
 summary: mirror the bits of a 32-bit word and count its trailing zeros
 kind: fn
-topics: [bits, integers]
-difficulty: 1
+reviews: [bitwise]
+rating: 1200
 minutes: 10
 refs: [bitwise-ops, stdint.h]
 ---

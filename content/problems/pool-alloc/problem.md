@@ -2,8 +2,8 @@
 title: pool_alloc
 summary: a fixed-size block allocator with an intrusive free list and double-free detection
 kind: fn
-topics: [memory, pointers, structs]
-difficulty: 3
+reviews: [arenas, intrusive]
+rating: 2100
 minutes: 25
 refs: [alignment, pointers, stdint.h]
 ---

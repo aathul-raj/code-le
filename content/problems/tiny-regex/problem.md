@@ -2,10 +2,15 @@
 title: match
 summary: a tiny regular expression matcher for c . ^ $ *
 kind: fn
-topics: [recursion, strings, parsing]
-difficulty: 5
+introduces: [backtracking]
+reviews: [recursion, strings, pointer-arith]
+rating: 2400
 minutes: 30
 refs: [ascii]
+reading:
+  - { title: "Brian Kernighan: A Regular Expression Matcher (Beautiful Code)", url: "https://www.cs.princeton.edu/courses/archive/spr09/cos333/beautiful.html" }
+  - { title: "Russ Cox: Regular Expression Matching Can Be Simple And Fast", url: "https://swtch.com/~rsc/regexp/regexp1.html" }
+takeaway: "Backtracking explores choices recursively: try one option, and if the rest fails, fall back and try the next; it's simple and correct, but adversarial inputs can make it exponential."
 ---
 
 ## SYNOPSIS

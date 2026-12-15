@@ -1,0 +1,108 @@
+{
+  "stages": [
+    {
+      "id": "first-programs",
+      "title": "first programs",
+      "summary": "What a C program is, and the handful of statements every program is built from.",
+      "path": ["hello", "clock-math", "valid-date", "gcd-lcm", "wc"],
+      "practice": []
+    },
+    {
+      "id": "arrays-strings",
+      "title": "arrays and strings",
+      "summary": "Contiguous memory: arrays, grids, the characters inside strings and the NUL byte that ends them.",
+      "path": ["merge-sorted", "string-basics", "caesar", "life"],
+      "practice": ["luhn", "cal", "sudoku-check"]
+    },
+    {
+      "id": "pointers",
+      "title": "pointers",
+      "summary": "Addresses as values. This is the idea that unlocks the rest of C, so it gets a whole stage.",
+      "path": ["divmod", "trim", "next-token", "rational", "my-memmove"],
+      "practice": ["url-decode", "roman-numerals", "rotate-array", "bresenham"]
+    },
+    {
+      "id": "integers",
+      "title": "integers, for real",
+      "summary": "Widths, conversions, two's complement, overflow and bits: what the machine actually does with your numbers.",
+      "path": ["int-conversions", "itoa-base", "sat-arith", "bitset", "byte-order"],
+      "practice": ["bit-reverse", "gray-code", "pow2-align", "isqrt64", "hexdump", "rpn-calc", "crc32", "morton-code", "base64", "leb128", "q16-fixed"]
+    },
+    {
+      "id": "memory",
+      "title": "memory and ownership",
+      "summary": "Who owns each byte, how long it lives, and how to never write past the end of it.",
+      "path": ["strlcpy", "join-strings", "int-vector", "tail", "split-alloc"],
+      "practice": ["flood-fill", "edit-distance", "uniq-count", "bigint-decimal"]
+    },
+    {
+      "id": "data-structures",
+      "title": "data structures",
+      "summary": "Structs as memory, generic code, linked structures, and the invariants that hold them together.",
+      "path": ["struct-layout", "generic-sort", "list-remove-if", "ring-buffer", "expr-tree"],
+      "practice": ["merge-intervals", "binary-heap", "trie-prefix", "find-all", "topo-sort"]
+    },
+    {
+      "id": "systems",
+      "title": "systems craft",
+      "summary": "The techniques real C codebases are made of: parsers, encodings, hash tables, allocators, macros.",
+      "path": ["strtoi64", "csv-split", "utf8-validate", "string-intern", "arena-alloc", "intrusive-list", "x-macros", "mini-snprintf"],
+      "practice": ["ini-get", "pool-alloc"]
+    },
+    {
+      "id": "expert",
+      "title": "expert",
+      "summary": "Floating point, interpreters, and designs that combine everything before them.",
+      "path": ["float-dissect", "stack-vm", "lru-cache", "tiny-regex"],
+      "practice": ["brainfuck", "glob-match"]
+    }
+  ],
+  "concepts": [
+    { "id": "program", "name": "the program", "mastery": "Write, compile and run a complete program, print formatted output with printf, and return an exit status from main." },
+    { "id": "functions", "name": "functions", "mastery": "Define functions with parameters and a return value, knowing that every argument arrives as a copy." },
+    { "id": "int-division", "name": "integer division", "mastery": "Predict exactly what / and % give for negative operands, and build floor division and a true modulo from them." },
+    { "id": "conditionals", "name": "conditions", "mastery": "Express rules with if, else, switch, && and ||, rely on short-circuiting, and validate input before using it." },
+    { "id": "loops", "name": "loops and invariants", "mastery": "Write a loop by stating what stays true on every iteration and why the loop must end." },
+    { "id": "stdin", "name": "reading input", "mastery": "Process stdin byte by byte with getchar, keep the result in an int, and stop cleanly at EOF." },
+    { "id": "arrays", "name": "arrays", "mastery": "Pass arrays as pointer plus length, walk several with independent indices, and never index outside 0..n-1." },
+    { "id": "strings", "name": "strings", "mastery": "Treat a string as a char array ending in NUL, and write the classic string functions without reading past the terminator." },
+    { "id": "chars", "name": "characters are numbers", "mastery": "Do arithmetic on characters, use <ctype.h> correctly, and avoid indexing with a negative char." },
+    { "id": "2d-arrays", "name": "2-D grids", "mastery": "Store a grid in row-major order, compute wrapped neighbours, and update it with double buffering." },
+    { "id": "pointers", "name": "pointers", "mastery": "Use & and * so a function can write to its caller's variables, and handle optional NULL out-parameters." },
+    { "id": "pointer-arith", "name": "pointer arithmetic", "mastery": "Walk memory with pointers over half-open [begin, end) ranges, and know which pointer values are legal to form." },
+    { "id": "ptr-to-ptr", "name": "pointers to pointers", "mastery": "Pass the address of a pointer so a function can advance or replace the caller's pointer." },
+    { "id": "const", "name": "const", "mastery": "Read const-qualified pointer types and use const to document what a function promises not to modify." },
+    { "id": "structs", "name": "structs", "mastery": "Group data into structs, choose between passing by value and by pointer, and keep a struct's invariant true." },
+    { "id": "bytes", "name": "memory as bytes", "mastery": "View any object as unsigned char bytes through void *, and copy overlapping regions correctly." },
+    { "id": "int-types", "name": "integer types", "mastery": "Choose integer types by width and signedness with <stdint.h> and size_t, and know which sizes the standard guarantees." },
+    { "id": "conversions", "name": "promotions and conversions", "mastery": "Predict the type and value of mixed expressions: integer promotion, signed/unsigned comparison, and unsigned countdown loops." },
+    { "id": "twos-complement", "name": "two's complement", "mastery": "Know how signed integers are stored, why INT_MIN has no positive twin, and how to take a magnitude without overflow." },
+    { "id": "undefined-behavior", "name": "undefined behaviour", "mastery": "Recognise signed overflow and other undefined behaviour, and test for overflow before the operation rather than after." },
+    { "id": "bitwise", "name": "bit manipulation", "mastery": "Set, clear, test and count bits with masks and shifts, without ever shifting by the full width." },
+    { "id": "serialization", "name": "byte order", "mastery": "Read and write integers in byte buffers in either endianness, portably and without undefined shifts." },
+    { "id": "bounded-buffers", "name": "bounded buffers", "mastery": "Write into caller-sized buffers without overflowing them, truncate safely, and report the length that was needed." },
+    { "id": "heap", "name": "the heap", "mastery": "Allocate with malloc, size allocations exactly and check them for overflow, free what you own, and document who owns returned memory." },
+    { "id": "dynamic-arrays", "name": "growable arrays", "mastery": "Grow a buffer geometrically with realloc without losing data, or the old block, when allocation fails." },
+    { "id": "unbounded-input", "name": "input of any size", "mastery": "Read lines of unknown length into growing buffers, and reuse those buffers instead of reallocating." },
+    { "id": "error-cleanup", "name": "error paths", "mastery": "Acquire several resources all-or-nothing, and release every one of them on every failure path." },
+    { "id": "layout", "name": "struct layout", "mastery": "Predict sizeof, field offsets and padding from alignment rules, and reorder fields to shrink a struct." },
+    { "id": "function-pointers", "name": "function pointers and generic code", "mastery": "Declare and call through function pointers, and write type-generic code over void * and an element size." },
+    { "id": "linked-lists", "name": "linked lists", "mastery": "Build and edit linked structures, using a pointer to the link itself to remove special cases." },
+    { "id": "invariants", "name": "data-structure invariants", "mastery": "Design a structure around stated invariants, such as free-running counters and power-of-two masks, and keep them true in every operation." },
+    { "id": "tagged-unions", "name": "tagged unions", "mastery": "Model variant data with an enum tag and a union, and handle every case." },
+    { "id": "recursion", "name": "recursion", "mastery": "Process recursive data with recursive functions, including freeing a tree in a safe order." },
+    { "id": "robust-parsing", "name": "robust parsing", "mastery": "Parse numbers with exact overflow detection and an end-pointer contract, the way strtol does." },
+    { "id": "state-machines", "name": "state machines", "mastery": "Turn a grammar into an explicit state machine that handles every byte, malformed input included." },
+    { "id": "utf8", "name": "UTF-8", "mastery": "Decode and validate UTF-8, rejecting overlongs, surrogates, out-of-range values and truncation." },
+    { "id": "hash-tables", "name": "hash tables", "mastery": "Implement an open-addressing hash table with a real hash function, linear probing and resizing." },
+    { "id": "arenas", "name": "arena allocation", "mastery": "Allocate from an arena with correct address alignment, and release memory by scope instead of one block at a time." },
+    { "id": "intrusive", "name": "intrusive structures", "mastery": "Embed links inside objects and recover the containing object from a link with offsetof." },
+    { "id": "preprocessor", "name": "the preprocessor", "mastery": "Write macros that survive any argument, use # and ##, and generate code from one table with X-macros." },
+    { "id": "variadics", "name": "variadic functions", "mastery": "Implement a printf-style function with <stdarg.h>, accounting for default argument promotions." },
+    { "id": "floating-point", "name": "floating point", "mastery": "Take an IEEE 754 value apart into sign, exponent and significand, and classify zeros, subnormals, infinities and NaNs." },
+    { "id": "aliasing", "name": "strict aliasing", "mastery": "Reinterpret an object's bytes legally with memcpy instead of casting pointers between unrelated types." },
+    { "id": "interpreters", "name": "interpreters", "mastery": "Write a fetch-decode-execute loop that checks every fault and never trusts the program it runs." },
+    { "id": "composite-structures", "name": "composite structures", "mastery": "Combine a hash index with a linked recency list, linked by indices rather than pointers, for O(1) operations." },
+    { "id": "backtracking", "name": "backtracking", "mastery": "Write a recursive matcher that tries alternatives, backtracks, and provably terminates." }
+  ]
+}

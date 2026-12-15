@@ -2,10 +2,14 @@
 title: lru cache
 summary: an O(1) least-recently-used cache from a hash table and a linked list
 kind: fn
-topics: [data-structures, structs, pointers]
-difficulty: 5
+introduces: [composite-structures]
+reviews: [hash-tables, linked-lists, invariants, structs]
+rating: 2350
 minutes: 30
 refs: [stdint.h]
+reading:
+  - { title: "Wikipedia: cache replacement policies (LRU)", url: "https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)" }
+takeaway: "When no single structure answers every query fast, thread the same entries through several (a hash table for lookup, a list for order) and update all of them in every operation that changes the state."
 ---
 
 ## SYNOPSIS

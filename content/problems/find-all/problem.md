@@ -2,8 +2,8 @@
 title: find_all
 summary: every occurrence of a pattern in linear time, the knuth-morris-pratt way
 kind: fn
-topics: [algorithms, strings]
-difficulty: 3
+reviews: [loops, invariants]
+rating: 1900
 minutes: 25
 refs: [malloc, string.h]
 ---

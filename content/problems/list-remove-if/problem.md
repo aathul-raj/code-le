@@ -2,10 +2,14 @@
 title: list_remove_if
 summary: remove matching nodes from a singly linked list with a pointer to a pointer
 kind: fn
-topics: [pointers, data-structures]
-difficulty: 1
-minutes: 10
+introduces: [linked-lists]
+reviews: [ptr-to-ptr, structs, function-pointers]
+rating: 1850
+minutes: 20
 refs: [pointers]
+reading:
+  - { title: "Linus Torvalds on good taste (the pointer-to-pointer list idiom), explained", url: "https://github.com/mkirchner/linked-list-good-taste" }
+takeaway: "Track the link that points at the current node (a struct node **) rather than the previous node, and unlinking the head stops being a special case."
 ---
 
 ## SYNOPSIS

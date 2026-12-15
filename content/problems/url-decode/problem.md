@@ -2,8 +2,8 @@
 title: url_decode
 summary: percent-decode a URL component in place
 kind: fn
-topics: [strings, encoding]
-difficulty: 2
+reviews: [chars, pointer-arith]
+rating: 1150
 minutes: 15
 refs: [ascii, ctype.h]
 ---

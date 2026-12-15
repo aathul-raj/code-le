@@ -2,8 +2,8 @@
 title: morton_encode
 summary: interleave coordinates into Z-order codes, and add them without decoding
 kind: fn
-topics: [bits, encoding]
-difficulty: 3
+reviews: [bitwise]
+rating: 1600
 minutes: 20
 refs: [bitwise-ops, stdint.h]
 ---

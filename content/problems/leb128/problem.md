@@ -2,8 +2,8 @@
 title: leb128
 summary: encode and decode the unsigned and signed LEB128 varints of DWARF and wasm
 kind: fn
-topics: [encoding, bits, bytes]
-difficulty: 3
+reviews: [serialization, twos-complement, bitwise]
+rating: 1700
 minutes: 25
 refs: [bitwise-ops, twos-complement, stdint.h]
 ---

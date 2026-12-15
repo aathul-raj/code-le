@@ -9,36 +9,27 @@ export const CONTENT = join(ROOT, 'content');
 export const PROBLEMS_DIR = join(CONTENT, 'problems');
 export const REF_DIR = join(CONTENT, 'ref');
 
-export const TOPICS = [
-  'bits',
-  'integers',
-  'floats',
-  'strings',
-  'parsing',
-  'pointers',
-  'memory',
-  'structs',
-  'data-structures',
-  'algorithms',
-  'recursion',
-  'io',
-  'formatting',
-  'bytes',
-  'encoding',
-  'state-machines',
-  'simulation',
-  'math',
-] as const;
-export type Topic = (typeof TOPICS)[number];
+export interface Reading {
+  title: string;
+  url: string;
+}
 
 export interface ProblemMeta {
   title: string;
   summary: string;
   kind: 'fn' | 'prog';
-  topics: Topic[];
-  difficulty: 1 | 2 | 3 | 4 | 5;
+  /** Elo-style difficulty: about 400 (first program) to 2400 (hardest). */
+  rating: number;
   minutes: number;
   refs: string[];
+  /** Concept ids this problem teaches (path problems only, usually one). */
+  introduces: string[];
+  /** Earlier concepts this problem makes you use again. */
+  reviews: string[];
+  /** Optional external reading, shown under FURTHER READING. */
+  reading: Reading[];
+  /** One sentence shown after solving: the thing to remember. */
+  takeaway?: string;
 }
 
 export interface Hint {
@@ -52,6 +43,8 @@ export interface LoadedProblem {
   dir: string;
   meta: ProblemMeta;
   markdown: string;
+  /** lesson.md: the concept, taught from scratch. Required for path problems. */
+  lesson?: string;
   starter: string;
   solution: string;
   wrong: string;
@@ -68,9 +61,23 @@ export interface LoadedRef {
   markdown: string;
 }
 
-export interface Schedule {
-  epoch: string;
-  order: string[];
+export interface Stage {
+  id: string;
+  title: string;
+  summary: string;
+  path: string[];
+  practice: string[];
+}
+
+export interface Concept {
+  id: string;
+  name: string;
+  mastery: string;
+}
+
+export interface Curriculum {
+  stages: Stage[];
+  concepts: Concept[];
 }
 
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -105,8 +112,9 @@ export function loadProblem(slug: string): LoadedProblem {
   return {
     slug,
     dir,
-    meta: { refs: [], ...data } as unknown as ProblemMeta,
+    meta: { refs: [], introduces: [], reviews: [], reading: [], ...data } as unknown as ProblemMeta,
     markdown: content,
+    lesson: maybe(join(dir, 'lesson.md')),
     starter: read(join(dir, 'starter.c')),
     solution: read(join(dir, 'solution.c')),
     wrong: read(join(dir, 'wrong.c')),
@@ -133,8 +141,8 @@ export function loadRefs(): LoadedRef[] {
     });
 }
 
-export function loadSchedule(): Schedule {
-  return JSON.parse(read(join(CONTENT, 'schedule.json'))) as Schedule;
+export function loadCurriculum(): Curriculum {
+  return JSON.parse(read(join(CONTENT, 'curriculum.json'))) as Curriculum;
 }
 
 export function testHeader(): string {

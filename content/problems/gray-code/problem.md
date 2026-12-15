@@ -2,8 +2,8 @@
 title: gray_code
 summary: convert between binary and reflected Gray code, and step through the sequence
 kind: fn
-topics: [bits, encoding]
-difficulty: 1
+reviews: [bitwise]
+rating: 1250
 minutes: 10
 refs: [bitwise-ops, stdint.h]
 ---

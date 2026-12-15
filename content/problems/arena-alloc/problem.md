@@ -2,10 +2,14 @@
 title: arena_alloc
 summary: a bump allocator over a caller buffer with alignment and scoped release
 kind: fn
-topics: [memory, pointers, structs]
-difficulty: 3
+introduces: [arenas]
+reviews: [bitwise, int-types, bytes, layout]
+rating: 2100
 minutes: 25
 refs: [alignment, pointers, stdint.h]
+reading:
+  - { title: "Ryan Fleury: Untangling Lifetimes: The Arena Allocator", url: "https://www.rfleury.com/p/untangling-lifetimes-the-arena-allocator" }
+takeaway: "Group allocations that die together into an arena: allocation is aligning an address and bumping an offset, and freeing a whole scope is restoring one saved offset."
 ---
 
 ## SYNOPSIS

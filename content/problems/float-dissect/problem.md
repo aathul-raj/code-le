@@ -2,10 +2,15 @@
 title: float_dissect
 summary: take an IEEE 754 float apart into its fields and classify it
 kind: fn
-topics: [floats, bits]
-difficulty: 3
+introduces: [floating-point, aliasing]
+reviews: [bitwise, structs, bytes, tagged-unions]
+rating: 2250
 minutes: 20
 refs: [ieee754, bitwise-ops, stdint.h]
+reading:
+  - { title: "Fabien Sanglard: Floating point visually explained", url: "https://fabiensanglard.net/floating_point_visually_explained/" }
+  - { title: "What Every Computer Scientist Should Know About Floating-Point Arithmetic", url: "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" }
+takeaway: "A float is a sign, a biased exponent and a fraction with an implicit leading 1 (except for subnormals); to look at an object's bits through another type, copy them with memcpy, because pointer casts break the aliasing rules."
 ---
 
 ## SYNOPSIS
