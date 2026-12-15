@@ -2,10 +2,14 @@
 title: vm_run
 summary: run a tiny stack-machine bytecode with every fault checked
 kind: fn
-topics: [simulation, state-machines, integers]
-difficulty: 4
+introduces: [interpreters]
+reviews: [undefined-behavior, arrays, conditionals, invariants]
+rating: 2300
 minutes: 30
 refs: [twos-complement, stdint.h]
+reading:
+  - { title: "Robert Nystrom: Crafting Interpreters, chapter 15: A Virtual Machine", url: "https://craftinginterpreters.com/a-virtual-machine.html" }
+takeaway: "An interpreter is a loop of fetch, decode, execute over a program counter; when the code is untrusted, every operand, stack access, jump target and output write is checked before it happens, and a fuel counter bounds the run."
 ---
 
 ## SYNOPSIS

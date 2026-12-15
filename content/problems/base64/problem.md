@@ -2,8 +2,8 @@
 title: base64
 summary: encode and strictly decode RFC 4648 base64
 kind: fn
-topics: [encoding, bytes, strings]
-difficulty: 3
+reviews: [bitwise, bytes, serialization]
+rating: 1650
 minutes: 25
 refs: [ascii, stdint.h]
 ---

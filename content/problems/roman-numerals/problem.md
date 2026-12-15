@@ -2,8 +2,8 @@
 title: roman
 summary: convert to and from canonical roman numerals
 kind: fn
-topics: [strings, parsing]
-difficulty: 2
+reviews: [strings, conditionals]
+rating: 1150
 minutes: 15
 refs: [ascii, string.h]
 ---

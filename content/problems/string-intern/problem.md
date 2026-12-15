@@ -2,10 +2,14 @@
 title: intern
 summary: a string interning table with FNV-1a, linear probing and resizing
 kind: fn
-topics: [strings, data-structures, memory]
-difficulty: 4
+introduces: [hash-tables]
+reviews: [heap, bitwise, strings, invariants, conversions]
+rating: 2100
 minutes: 30
 refs: [malloc, stdint.h]
+reading:
+  - { title: "Ben Hoyt: How to implement a hash table (in C)", url: "https://benhoyt.com/writings/hash-table-in-c/" }
+takeaway: "A hash table is an array plus a rule for where each key lives: keep the load factor bounded, probe until you find the key or an empty slot, and on growth re-insert every key, because home slots depend on the capacity."
 ---
 
 ## SYNOPSIS

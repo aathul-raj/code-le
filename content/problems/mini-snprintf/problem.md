@@ -2,10 +2,14 @@
 title: mini_snprintf
 summary: a small snprintf with %d %u %x %s %c, width and flags
 kind: fn
-topics: [formatting, strings, integers]
-difficulty: 4
+introduces: [variadics]
+reviews: [bounded-buffers, twos-complement, state-machines, strings]
+rating: 2200
 minutes: 30
 refs: [printf, twos-complement]
+reading:
+  - { title: "cppreference: variadic arguments (stdarg.h)", url: "https://en.cppreference.com/w/c/variadic" }
+takeaway: "A variadic function trusts its caller to describe the arguments (with a format string, a count or a terminator) and must fetch each with its promoted type: char and short arrive as int, float as double."
 ---
 
 ## SYNOPSIS

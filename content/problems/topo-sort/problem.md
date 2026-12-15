@@ -2,8 +2,8 @@
 title: topo_sort
 summary: lexicographically smallest topological order, or report a cycle
 kind: fn
-topics: [algorithms, data-structures]
-difficulty: 4
+reviews: [arrays, invariants]
+rating: 1900
 minutes: 25
 refs: [malloc]
 ---

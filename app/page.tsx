@@ -1,10 +1,10 @@
 import { ClientOnly } from '@/components/ClientOnly';
-import { Today } from '@/components/Today';
+import { Path } from '@/components/Path';
 
 export default function Page() {
   return (
     <ClientOnly>
-      <Today />
+      <Path />
     </ClientOnly>
   );
 }

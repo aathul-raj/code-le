@@ -2,8 +2,8 @@
 title: edit_distance
 summary: levenshtein distance in one row of scratch memory
 kind: fn
-topics: [algorithms, strings]
-difficulty: 3
+reviews: [arrays, bounded-buffers]
+rating: 1600
 minutes: 20
 refs: [string.h]
 ---

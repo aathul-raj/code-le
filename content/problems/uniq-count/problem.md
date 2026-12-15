@@ -2,8 +2,8 @@
 title: uniq -c
 summary: collapse runs of identical lines and count them, lines of any length
 kind: prog
-topics: [io, strings, memory]
-difficulty: 2
+reviews: [unbounded-input, heap]
+rating: 1650
 minutes: 20
 refs: [reading-lines, printf, stdio-binary]
 ---

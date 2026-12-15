@@ -2,8 +2,8 @@
 title: trie
 summary: a fixed-pool prefix tree with prefix counts and longest common prefix
 kind: fn
-topics: [data-structures, strings]
-difficulty: 3
+reviews: [structs, invariants]
+rating: 1800
 minutes: 25
 refs: []
 ---

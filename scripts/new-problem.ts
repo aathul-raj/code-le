@@ -1,5 +1,6 @@
 // Scaffolds content/problems/<slug>/ with every required file stubbed.
 //   npm run new-problem -- <slug> [--prog]
+// Then add the slug to a stage in content/curriculum.json (path or practice).
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROBLEMS_DIR } from './lib/content';
@@ -22,10 +23,13 @@ const files: Record<string, string> = {
 title: ${fn}
 summary: TODO one-line lowercase summary
 kind: ${prog ? 'prog' : 'fn'}
-topics: [TODO]
-difficulty: 3
+introduces: [TODO]          # path only: concept ids from content/curriculum.json
+reviews: [TODO]             # earlier concepts this problem makes you use again
+rating: 1200                # 400 (first program) .. 2400 (hardest on the path)
 minutes: 20
 refs: []
+reading: []                 # optional: - { title: ..., url: https://... }
+takeaway: TODO one sentence to remember after solving
 ---
 
 ## SYNOPSIS
@@ -53,9 +57,12 @@ TODO
     : `#include <stddef.h>\n\nint ${fn}(const char *s)\n{\n    /* your code here */\n    (void)s;\n    return -1;\n}\n`,
   'solution.c': '/* TODO reference solution */\n',
   'wrong.c': '/* TODO the most plausible buggy solution; must compile and fail >= 1 test */\n',
+  'lesson.md':
+    'TODO: teach the new concept from scratch, for someone who has solved every earlier problem and\n' +
+    'nothing else. Mental model first, then a worked example of a *related* task, then the traps.\n' +
+    'It must work offline. See content/GENERATE.md.\n',
   'hints/1.md': '# nudge\n\nTODO\n',
-  'hints/2.md': '# concepts\n\nTODO: teach the background fully. It must work offline.\n',
-  'hints/3.md': '# approach\n\nTODO: a plan in pseudocode, not pasteable code.\n',
+  'hints/2.md': '# approach\n\nTODO: a plan in pseudocode, not pasteable code.\n',
 };
 if (prog) files['tests.json'] = JSON.stringify([{ name: 'TODO', stdin: '', stdout: '', hidden: false }], null, 2) + '\n';
 else

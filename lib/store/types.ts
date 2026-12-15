@@ -11,7 +11,7 @@ export type AttemptEvent =
   /** verdicts: one char per test in index order: P pass, F fail, C crash, T timeout. */
   | { t: 'submit'; at: number; passed: number; total: number; verdicts: string }
   | { t: 'hint'; at: number; tier: number }
-  /** date: the local calendar date of the solve, for streaks. */
+  /** date: the local calendar date of the solve, for the activity grid. */
   | { t: 'solved'; at: number; date: string; loc: number }
   | { t: 'gave_up'; at: number }
   | { t: 'reset'; at: number };

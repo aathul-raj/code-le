@@ -2,10 +2,15 @@
 title: sat_add64
 summary: saturating 64-bit add, subtract and multiply with no undefined behaviour
 kind: fn
-topics: [integers, math]
-difficulty: 2
+introduces: [undefined-behavior]
+reviews: [twos-complement, int-types, conditionals]
+rating: 1450
 minutes: 20
 refs: [twos-complement, stdint.h]
+reading:
+  - { title: "Chris Lattner: What Every C Programmer Should Know About Undefined Behavior", url: "https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html" }
+  - { title: "John Regehr: A Guide to Undefined Behavior in C and C++", url: "https://blog.regehr.org/archives/213" }
+takeaway: "Signed overflow is undefined, so the compiler may assume it never happens: decide whether an operation would overflow using rearranged comparisons that can't overflow, before doing it."
 ---
 
 ## SYNOPSIS

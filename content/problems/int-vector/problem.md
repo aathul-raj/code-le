@@ -2,10 +2,15 @@
 title: int_vector
 summary: a growable array of int that survives allocation failure
 kind: fn
-topics: [memory, data-structures, pointers]
-difficulty: 2
+introduces: [dynamic-arrays]
+reviews: [heap, structs, bytes]
+rating: 1700
 minutes: 20
 refs: [malloc]
+reading:
+  - { title: "man 3 realloc", url: "https://man7.org/linux/man-pages/man3/realloc.3p.html" }
+  - { title: "Wikipedia: dynamic array (geometric expansion and amortised cost)", url: "https://en.wikipedia.org/wiki/Dynamic_array" }
+takeaway: "Grow a dynamic array geometrically, check the byte count for overflow before asking for it, and keep realloc's result in a temporary: on failure the old block is still yours and still holds your data."
 ---
 
 ## SYNOPSIS

@@ -2,8 +2,8 @@
 title: isqrt64
 summary: exact integer square root of any 64-bit unsigned value
 kind: fn
-topics: [math, integers, bits]
-difficulty: 2
+reviews: [int-types, undefined-behavior, loops]
+rating: 1450
 minutes: 15
 refs: [ieee754, bitwise-ops, stdint.h]
 ---

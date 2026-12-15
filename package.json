@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A daily C problem. Keep your hands sharp.",
+  "description": "Learn C by doing: a gated path of problems from first program to expert.",
   "scripts": {
     "content": "tsx scripts/build-content.ts",
     "dev": "npm run content && next dev",
@@ -13,8 +13,7 @@
     "new-problem": "tsx scripts/new-problem.ts",
     "vendor:xcc": "sh scripts/vendor-xcc.sh",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "schedule": "tsx scripts/plan-schedule.ts"
+    "test": "vitest run"
   },
   "engines": {
     "node": ">=20"

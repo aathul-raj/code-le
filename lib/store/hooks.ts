@@ -1,5 +1,6 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { computeProgress, type Progress } from '../progress';
 import { getStore, subscribe } from './index';
 import { DEFAULT_SETTINGS, type Attempt, type Settings } from './types';
 
@@ -36,4 +37,10 @@ export function useSettings(): [Settings, (patch: Partial<Settings>) => void, bo
     [s],
   );
   return [s ?? DEFAULT_SETTINGS, save, s !== undefined];
+}
+
+/** Solved set, rating, concept mastery and stats, recomputed whenever the attempt log changes. */
+export function useProgress(): Progress | null {
+  const attempts = useAttempts();
+  return useMemo(() => (attempts ? computeProgress(attempts) : null), [attempts]);
 }

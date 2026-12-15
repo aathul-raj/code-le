@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="page man">
       <h2>ENOENT</h2>
       <p>
-        No such file or directory. <Link href="/">today&apos;s problem</Link>
+        No such file or directory. <Link href="/">back to the path</Link>
       </p>
     </div>
   );

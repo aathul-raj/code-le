@@ -2,10 +2,14 @@
 title: intrusive_list
 summary: a circular doubly linked list embedded in its elements, with container_of
 kind: fn
-topics: [data-structures, pointers, structs]
-difficulty: 3
+introduces: [intrusive]
+reviews: [linked-lists, layout, function-pointers, structs]
+rating: 2150
 minutes: 25
 refs: [offsetof, pointers]
+reading:
+  - { title: "The Linux kernel's list.h, explained (Kernel Newbies FAQ)", url: "https://kernelnewbies.org/FAQ/LinkedLists" }
+takeaway: "An intrusive container embeds its links inside the elements, so membership costs no allocation; container_of steps back from a member to its enclosing struct by subtracting offsetof."
 ---
 
 ## SYNOPSIS

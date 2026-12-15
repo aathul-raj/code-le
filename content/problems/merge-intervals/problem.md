@@ -2,8 +2,8 @@
 title: merge_intervals
 summary: sort and merge overlapping closed intervals in place
 kind: fn
-topics: [algorithms, integers]
-difficulty: 2
+reviews: [function-pointers, structs]
+rating: 1500
 minutes: 15
 refs: [qsort, twos-complement]
 ---

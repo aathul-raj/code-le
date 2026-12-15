@@ -2,8 +2,8 @@
 title: round_up_pow2
 summary: power-of-two tests, rounding and address alignment that never wrap
 kind: fn
-topics: [bits, integers, memory]
-difficulty: 1
+reviews: [bitwise, int-types]
+rating: 1400
 minutes: 12
 refs: [bitwise-ops, alignment, stdint.h]
 ---

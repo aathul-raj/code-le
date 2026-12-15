@@ -1,18 +1,23 @@
 # code-le
 
-A daily C problem. No autocomplete, no copilot, just a man page, an editor, and a
-compiler. It's for keeping the skill in your own hands.
+Learn C by doing, from your first program to expert-level systems code. No
+autocomplete, no copilot: a man page, a lesson, an editor and a compiler.
 
-- **One problem a day** for everyone, sized for 10-30 minutes. Missed days go to your
-  backlog until you solve them, and you can take them in any order.
+- **A gated path.** 41 problems in 8 stages (first programs, arrays and strings,
+  pointers, integers and bits, memory, data structures, systems, expert). Each one
+  introduces one new concept with a lesson and a worked example, then makes you use it.
+  The next problem unlocks when you solve this one. Each stage also has practice
+  problems that unlock when its path is done, 31 in all.
+- **Spaced review.** Later problems reuse earlier concepts. A concept counts as
+  mastered only once you've used it again in a later problem.
 - **Compiles and runs in your browser.** [xcc](https://github.com/tyfkda/xcc) is compiled
   to WebAssembly and vendored in `public/xcc/`. No server and no API keys. After the first
   visit it works **offline**, hints and reference pages included.
-- **Hints, not answers.** Each problem has three tiers (nudge, concepts, approach) plus
-  offline man-style reference pages. Every hint you open goes into your stats.
-- **Stats.** Active solve time (pauses when idle or hidden), streaks, first-try and
-  clean-compile rates, hint usage, per-topic medians, an activity grid, and a spoiler-free
-  share string.
+- **Hints, not answers.** Hidden hints (nudge, then approach) plus offline man-style
+  reference pages and optional further reading. Hints cost rating.
+- **Progress.** `/progress` shows what you've solved and what's left, an Elo rating
+  (start 400, K = 80, problems rated 400-2400; a clean run of the path ends around 2400),
+  the concepts you've learned and mastered, your solve history, and an activity grid.
 - **No accounts.** History lives in IndexedDB, with JSON export/import on `/about`.
 
 ## Deploy
@@ -27,7 +32,7 @@ content and builds Next.js. No C toolchain is needed at deploy time.
 
 ```sh
 npm install
-npm run dev            # http://localhost:3000   (?date=YYYY-MM-DD fakes "today" in dev)
+npm run dev            # http://localhost:3000   (every problem is unlocked in dev)
 npm test               # unit tests (metrics, store contract)
 npm run validate       # every problem: host cc + ASan/UBSan, xcc, wrong.c must fail
 npm run typecheck
@@ -35,30 +40,30 @@ npm run typecheck
 
 ## Problems
 
-The problems live in `content/problems/<slug>/`. **Read `content/GENERATE.md` before
-writing any.** It has the difficulty rubric, file layout, test rules, portability notes
-for the wasm32 target, and a ready-made prompt for generating more with Claude Code.
+The curriculum is `content/curriculum.json` (stages, their path and practice problems,
+and the concepts with their mastery statements). The problems live in
+`content/problems/<slug>/`. **Read `content/GENERATE.md` before writing any.** It covers
+the learning design, the lesson format, `introduces`/`reviews`/`rating`, the file layout,
+test rules, portability notes for the wasm32 target, and a prompt for extending the
+curriculum with Claude Code.
 
 ```sh
-npm run new-problem -- my-slug   # scaffold from a template
+npm run new-problem -- my-slug   # scaffold from a template, then add it to curriculum.json
 npm run validate -- my-slug      # iterate until ok
-npm run schedule                 # append new problems to content/schedule.json
+npm run validate -- --meta       # frontmatter + curriculum checks only
 ```
-
-`content/schedule.json` maps day N (counted from `epoch` in local time) to a problem.
-Only ever append to it. The site shows a banner when fewer than 14 unreleased problems
-remain. If the pool runs out, it reruns old problems until you add more.
 
 ## Layout
 
 ```
-app/                 routes: / (today) /p/[slug] /backlog /stats /ref /about
-components/          ManPage, Editor (CodeMirror 6 + optional vim), TestReport, ...
+app/                 routes: / (the path) /p/[slug] /progress /ref /about
+components/          Path, Progress, ManPage (lesson + statement), Editor (CodeMirror 6), ...
 lib/runner/          xcc toolchain + WASI shim (core.ts), test protocol, browser workers
 lib/store/           Store interface, LocalStore (IndexedDB), MemoryStore, React hooks
-lib/metrics.ts       every stat, derived from attempt event logs
-content/             problems, ref pages, schedule, test harness, authoring guide
-scripts/             build-content, validate, plan-schedule, new-problem, vendor-xcc
+lib/curriculum.ts    stages, path order, gating
+lib/metrics.ts       every stat, Elo and concept mastery, derived from attempt event logs
+content/             curriculum, problems, ref pages, test harness, authoring guide
+scripts/             build-content, validate, new-problem, vendor-xcc
 public/xcc/          cc.wasm + packed sysroot (rebuild: npm run vendor:xcc)
 public/sw.js         offline service worker
 ```

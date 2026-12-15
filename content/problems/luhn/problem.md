@@ -2,8 +2,8 @@
 title: luhn
 summary: validate card-style numbers with the Luhn checksum
 kind: prog
-topics: [strings, parsing, math]
-difficulty: 1
+reviews: [stdin, chars, loops]
+rating: 850
 minutes: 10
 refs: [ascii]
 ---

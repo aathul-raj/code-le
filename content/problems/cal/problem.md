@@ -2,8 +2,8 @@
 title: cal
 summary: print a month calendar, Gregorian leap years and all
 kind: prog
-topics: [math, formatting]
-difficulty: 3
+reviews: [conditionals, loops, program]
+rating: 1000
 minutes: 25
 refs: [argv, printf]
 ---

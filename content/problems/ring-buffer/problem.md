@@ -2,10 +2,14 @@
 title: ring_buffer
 summary: a byte ring buffer with free-running counters and an overwrite mode
 kind: fn
-topics: [data-structures, memory, integers]
-difficulty: 3
+introduces: [invariants]
+reviews: [bitwise, conversions, structs, bytes]
+rating: 1900
 minutes: 25
 refs: [stdint.h, twos-complement]
+reading:
+  - { title: "Juho Snellman: I've been writing ring buffers wrong all these years", url: "https://www.snellman.net/blog/archive/2016-12-13-ring-buffers/" }
+takeaway: "Pick a representation whose invariant makes every state unambiguous (free-running counters: len = head - tail, always), and each operation becomes 'check, copy, advance' with no special cases."
 ---
 
 ## SYNOPSIS

@@ -1,13 +1,14 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ProblemContent } from '@/lib/content-types';
-import { attemptStats, formatDuration, shareText } from '@/lib/metrics';
+import Link from 'next/link';
+import { attemptStats, formatDuration } from '@/lib/metrics';
 import { warmRunner, runInBrowser } from '@/lib/runner/client';
 import type { RunMode } from '@/lib/runner/protocol';
 import type { CompileResult, TestResult, Verdict } from '@/lib/runner/types';
-import { dateOfDay, dayLabel, releaseDay, todayDate } from '@/lib/schedule';
+import { findEntry, nextAfter, path, stepLabel, todayDate } from '@/lib/curriculum';
 import { getStore, type AttemptEvent } from '@/lib/store';
-import { useAttempt, useSettings } from '@/lib/store/hooks';
+import { useAttempt, useProgress, useSettings } from '@/lib/store/hooks';
 import { Editor, type VimMode } from './Editor';
 import { Icon } from './Icon';
 import { ManPage } from './ManPage';
@@ -20,7 +21,7 @@ const VERDICT_CHAR: Record<Verdict, string> = { pass: 'P', fail: 'F', crash: 'C'
 
 const countLoc = (src: string) => src.split('\n').filter((l) => l.trim() && !/^\s*(\/\/|\/\*|\*)/.test(l)).length;
 
-export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean }) {
+export function ProblemView({ slug, devUnlocked }: { slug: string; devUnlocked?: boolean }) {
   const [problem, setProblem] = useState<ProblemContent | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const attempt = useAttempt(slug);
@@ -36,11 +37,11 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
   const [total, setTotal] = useState<number | null>(null);
   const [solution, setSolution] = useState<string | null>(null);
   const [vimMode, setVimMode] = useState<VimMode>(null);
-  const [copied, setCopied] = useState(false);
   const [, tick] = useState(0);
+  const progress = useProgress();
 
-  const day = releaseDay(slug);
-  const label = day >= 0 ? dayLabel(day) : 'unscheduled';
+  const entry = findEntry(slug)!;
+  const label = entry.step !== null ? `${stepLabel(entry)}/${path.length}` : 'practice';
 
   useEffect(() => {
     let alive = true;
@@ -202,18 +203,6 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
     fetchSolution();
   };
 
-  const share = async () => {
-    if (!problem) return;
-    const text = shareText(label, problem.title, stats, problem.hints.length);
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      prompt('copy this:', text);
-    }
-  };
-
   const openedTiers = useMemo(
     () => new Set((attempt?.events ?? []).flatMap((e) => (e.t === 'hint' ? [e.tier] : []))),
     [attempt],
@@ -223,6 +212,8 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
   if (!problem || source === null || !settingsLoaded) return <div className="page dim loading">loading {slug}</div>;
 
   const timer = stats.activeMs + (stats.solved ? 0 : pending.current);
+  const ratingPoint = progress?.rating.points.find((p) => p.slug === slug);
+  const next = progress ? nextAfter(slug, progress.solved) : null;
   const passedNow = results.filter((r) => r.verdict === 'pass').length;
 
   return (
@@ -232,7 +223,7 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
           <ManPage
             problem={problem}
             label={label}
-            date={day >= 0 ? dateOfDay(day) : undefined}
+            solved={stats.solved}
             openedTiers={openedTiers}
             onOpenHint={(tier) => void log({ t: 'hint', at: Date.now(), tier })}
           />
@@ -286,11 +277,35 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
               in <b>{formatDuration(stats.activeMs)}</b> active, {stats.submits} submit{stats.submits === 1 ? '' : 's'},{' '}
               {stats.hintTiers.length} hint{stats.hintTiers.length === 1 ? '' : 's'}
               {stats.firstTry && <span className="accent">, first try</span>}
-              {stats.gaveUp && <span className="dim"> (after revealing)</span>}
-              <pre>{shareText(label, problem.title, stats, problem.hints.length)}</pre>
-              <button className="btn" onClick={share}>
-                <Icon name="copy" /> {copied ? 'copied' : 'copy result'}
-              </button>{' '}
+              {stats.revealedFirst && <span className="dim"> (after revealing)</span>}
+              {ratingPoint && (
+                <>
+                  <br />
+                  rating{' '}
+                  <b className={ratingPoint.after >= ratingPoint.before ? 'pass' : 'fail'}>
+                    {ratingPoint.after >= ratingPoint.before ? '+' : ''}
+                    {ratingPoint.after - ratingPoint.before}
+                  </b>{' '}
+                  <span className="dim">
+                    ({ratingPoint.before} -&gt; {ratingPoint.after}, score {ratingPoint.score.toFixed(2)} against{' '}
+                    {problem.rating})
+                  </span>
+                </>
+              )}
+              {problem.takeaway && (
+                <p className="takeaway">
+                  <span className="dim">remember:</span> {problem.takeaway}
+                </p>
+              )}
+              {next ? (
+                <Link className="btn primary" href={`/p/${next.slug}`}>
+                  <Icon name="arrow-right" /> next: {stepLabel(next)} {next.title}
+                </Link>
+              ) : (
+                <Link className="btn primary" href="/progress">
+                  <Icon name="chart" /> progress
+                </Link>
+              )}{' '}
               {solution === null && (
                 <button className="btn" onClick={fetchSolution}>
                   <Icon name="eye" /> reference solution
@@ -320,7 +335,7 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
         <span>{label}</span>
         <span>{problem.title}</span>
         <span>
-          {problem.kind} d{problem.difficulty}
+          {problem.kind} {problem.rating}
         </span>
         <span title="active time (pauses when idle or hidden)">
           <Icon name="clock" /> {formatDuration(timer)}
@@ -329,7 +344,7 @@ export function ProblemView({ slug, isToday }: { slug: string; isToday?: boolean
           {busy ? 'running…' : total !== null ? `tests ${passedNow}/${total}` : compile && !compile.ok ? 'compile error' : 'not run'}
         </span>
         {stats.solved && <span className="pass">solved</span>}
-        {isToday && !stats.solved && <span className="dim">today</span>}
+        {devUnlocked && <span className="warn">dev: unlocked</span>}
         <span className="grow" />
         {vimMode && <span className={`mode-${vimMode}`}>-- {vimMode.toUpperCase()} --</span>}
         <span className="dim">? keys</span>

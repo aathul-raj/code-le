@@ -2,10 +2,15 @@
 title: utf8_count
 summary: validate strict UTF-8 and count its code points
 kind: fn
-topics: [encoding, strings, bytes]
-difficulty: 3
+introduces: [utf8]
+reviews: [bitwise, bytes, state-machines]
+rating: 2050
 minutes: 20
 refs: [utf-8, ascii, stdint.h]
+reading:
+  - { title: "Joel Spolsky: The Absolute Minimum Every Software Developer Must Know About Unicode", url: "https://www.joelonsoftware.com/2003/10/08/the-absolute-minimum-every-software-developer-absolutely-positively-must-know-about-unicode-and-character-sets-no-excuses/" }
+  - { title: "Wikipedia: UTF-8", url: "https://en.wikipedia.org/wiki/UTF-8" }
+takeaway: "Text is bytes plus an encoding: in UTF-8 the lead byte gives the sequence length, and validating means rejecting every non-shortest, surrogate, out-of-range or truncated form before trusting the text."
 ---
 
 ## SYNOPSIS

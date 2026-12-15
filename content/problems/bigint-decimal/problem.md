@@ -2,8 +2,8 @@
 title: big_add, big_mul
 summary: add and multiply arbitrarily long decimal strings
 kind: fn
-topics: [math, strings, algorithms]
-difficulty: 3
+reviews: [strings, bounded-buffers]
+rating: 1700
 minutes: 25
 refs: [ascii, string.h]
 ---

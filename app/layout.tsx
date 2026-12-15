@@ -8,7 +8,7 @@ import { Nav } from '@/components/Nav';
 
 export const metadata: Metadata = {
   title: 'code-le',
-  description: 'A daily C problem. No autocomplete, no copilot, just you and the compiler.',
+  description: 'Learn C by doing: a gated path of problems from your first printf to an interpreter. No autocomplete, no copilot, just you and the compiler.',
   icons: { icon: '/favicon.svg' },
 };
 
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="brand">
               code-le<span className="cursor">&nbsp;</span>
             </Link>
-            <span className="dim">a daily C problem</span>
+            <span className="dim">learn C by doing</span>
             <Nav />
           </header>
           <main className="main">{children}</main>

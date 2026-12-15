@@ -2,8 +2,8 @@
 title: bresenham
 summary: rasterize a line segment with integer-only arithmetic, in every octant
 kind: fn
-topics: [algorithms, math, integers]
-difficulty: 3
+reviews: [structs, loops]
+rating: 1350
 minutes: 25
 refs: []
 ---

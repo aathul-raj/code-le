@@ -2,8 +2,8 @@
 title: hexdump
 summary: write hexdump -C, the canonical hex+ASCII display
 kind: prog
-topics: [io, formatting, bytes]
-difficulty: 3
+reviews: [stdin, bytes, conversions]
+rating: 1500
 minutes: 25
 refs: [ascii, printf, stdio-binary]
 ---

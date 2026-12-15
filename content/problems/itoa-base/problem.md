@@ -2,10 +2,14 @@
 title: itoa_base
 summary: format a 64-bit integer in any base from 2 to 36
 kind: fn
-topics: [integers, strings]
-difficulty: 2
+introduces: [twos-complement]
+reviews: [int-types, conversions, chars, strings]
+rating: 1400
 minutes: 15
 refs: [twos-complement, ascii, stdint.h]
+reading:
+  - { title: "Wikipedia: two's complement", url: "https://en.wikipedia.org/wiki/Two%27s_complement" }
+takeaway: "Signed integers have one more negative value than positive ones, so -INT_MIN doesn't exist: take magnitudes in the unsigned type of the same width, where 0u - x is always defined."
 ---
 
 ## SYNOPSIS

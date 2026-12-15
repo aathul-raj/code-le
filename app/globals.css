@@ -488,6 +488,100 @@ textarea {
   margin-left: 0;
 }
 
+/* LESSON: a foldable section that reads like the rest of the page */
+.lesson {
+  margin: 1lh 0 0;
+}
+.lesson > summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--fg-bright);
+  text-transform: uppercase;
+}
+.lesson > summary::-webkit-details-marker {
+  display: none;
+}
+.lesson > summary::before {
+  content: '[-] ';
+  color: var(--dim);
+  font-weight: 400;
+}
+.lesson:not([open]) > summary::before {
+  content: '[+] ';
+}
+.lesson > summary .dim {
+  text-transform: none;
+  font-weight: 400;
+}
+.lesson > div {
+  border-left: 1px solid var(--accent);
+  margin-left: calc(var(--indent) - 2ch - 1px);
+  padding-left: 2ch;
+}
+.lesson > div > :first-child {
+  margin-top: 0;
+}
+.lesson p,
+.lesson ul,
+.lesson ol,
+.lesson pre,
+.lesson table,
+.lesson .body {
+  margin-left: 0;
+}
+.lesson h3 {
+  margin-left: 0;
+}
+
+.takeaway {
+  margin: 0.5lh 0 !important;
+  color: var(--fg-bright);
+}
+
+/* the path: one table per stage */
+.ls.path td:first-child {
+  width: 3ch;
+}
+.ls.path td:nth-child(2) {
+  width: 5ch;
+}
+.ls.path td:nth-child(3) {
+  width: 18ch;
+}
+.ls.path tr.locked:hover td {
+  background: none;
+}
+.ls td.num {
+  text-align: right;
+}
+.ls.concepts td:first-child {
+  width: 9ch;
+}
+.ls.concepts td {
+  padding-bottom: 0.5lh;
+}
+.practice {
+  margin: 0 0 1lh var(--indent);
+}
+.practice > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.practice > summary::-webkit-details-marker {
+  display: none;
+}
+.practice > summary::before {
+  content: '[+] ';
+  color: var(--dim);
+}
+.practice[open] > summary::before {
+  content: '[-] ';
+}
+.practice .body {
+  margin-left: 2ch;
+}
+
 /* ---------- problem workspace ---------- */
 
 .workspace {

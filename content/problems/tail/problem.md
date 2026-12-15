@@ -2,10 +2,14 @@
 title: tail
 summary: print the last K lines of stdin with a ring buffer of lines
 kind: prog
-topics: [io, data-structures, memory]
-difficulty: 3
+introduces: [unbounded-input]
+reviews: [stdin, dynamic-arrays, heap, int-division]
+rating: 1750
 minutes: 25
 refs: [reading-lines, argv, malloc]
+reading:
+  - { title: "man 1 tail", url: "https://man7.org/linux/man-pages/man1/tail.1.html" }
+takeaway: "When input has no size limit, no fixed buffer is big enough: read into storage that grows, keep only what you still need (here, K lines in a ring), and reuse buffers instead of reallocating per item."
 ---
 
 ## SYNOPSIS

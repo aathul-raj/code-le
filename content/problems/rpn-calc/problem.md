@@ -2,8 +2,8 @@
 title: rpn
 summary: evaluate reverse polish expressions in wrapping 64-bit arithmetic
 kind: prog
-topics: [parsing, integers, data-structures]
-difficulty: 2
+reviews: [undefined-behavior, stdin, conversions]
+rating: 1550
 minutes: 25
 refs: [twos-complement, stdint.h, printf]
 ---

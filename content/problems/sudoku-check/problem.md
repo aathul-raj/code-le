@@ -2,8 +2,8 @@
 title: sudoku-check
 summary: validate a partially filled sudoku grid and name the first broken unit
 kind: prog
-topics: [parsing, algorithms, bits]
-difficulty: 2
+reviews: [2d-arrays, stdin]
+rating: 1050
 minutes: 15
 refs: [ascii, bitwise-ops]
 ---

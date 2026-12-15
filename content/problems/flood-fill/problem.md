@@ -2,8 +2,8 @@
 title: flood_fill
 summary: paint-bucket fill of a 4-connected region without deep recursion
 kind: fn
-topics: [algorithms, data-structures]
-difficulty: 2
+reviews: [2d-arrays, arrays]
+rating: 1500
 minutes: 15
 refs: [malloc]
 ---

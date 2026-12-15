@@ -2,8 +2,8 @@
 title: rotate
 summary: rotate an array in place by any signed amount in linear time
 kind: fn
-topics: [algorithms, pointers, integers]
-difficulty: 2
+reviews: [arrays, pointer-arith, int-division]
+rating: 1300
 minutes: 15
 refs: [twos-complement, stdint.h]
 ---

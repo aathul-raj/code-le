@@ -2,8 +2,8 @@
 title: ini_get
 summary: look up a key in an INI file without copying the text
 kind: fn
-topics: [parsing, strings]
-difficulty: 4
+reviews: [robust-parsing, state-machines, bounded-buffers]
+rating: 2000
 minutes: 25
 refs: [ascii, string.h]
 ---

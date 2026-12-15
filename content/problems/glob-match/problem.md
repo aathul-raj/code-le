@@ -2,8 +2,8 @@
 title: glob_match
 summary: shell-style wildcard matching with * ? and [classes], without blowup
 kind: fn
-topics: [strings, algorithms, parsing]
-difficulty: 4
+reviews: [backtracking]
+rating: 2300
 minutes: 30
 refs: [ascii]
 ---

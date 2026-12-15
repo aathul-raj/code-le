@@ -2,7 +2,7 @@
 // Client-side bootstrapping shared by every page: theme, service worker, '?' key help.
 import { useEffect, useState } from 'react';
 import { useSettings } from '@/lib/store/hooks';
-import { catalog } from '@/lib/schedule';
+import { catalog } from '@/lib/curriculum';
 import { Keys } from './Keys';
 
 export function Boot() {
